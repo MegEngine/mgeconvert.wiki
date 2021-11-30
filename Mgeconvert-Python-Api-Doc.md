@@ -10,7 +10,7 @@ tracedmodule_to_onnx(
     output="out.onnx", # 输出文件路径
     graph_name="graph", # graph的名称
     opset=8, # 支持的opset 8 -12 
-    outspec=None, # 指定的后端 
+    outspec=None, # 指定模型的end points, 只转换end points依赖的部分
     input_data_type: str = None, # 输入的dtype
     input_scales: Union[float, List[float]] = None, # 输入的 scale
     input_zero_points: Union[int, List[int]] = None, # 输入的 zero_points
@@ -27,7 +27,7 @@ tracedmodule_to_caffe(
     traced_module, # tracemodule 文件
     prototxt="out.prototxt", # 输出的caffe proto的文件名
     caffemodel="out.caffemodel", # 输出caffemodel 的文件名
-    outspec=None, # 指定的tracemodule后端
+    outspec=None, # 指定模型的end points, 只转换end points依赖的部分
     use_empty_blobs=False, # 是否需要blob
     input_data_type: str = None, # 输入的类型 
     input_scales: Union[float, List[float]] = None, # 输入的scales
@@ -54,7 +54,7 @@ tracedmodule_to_tflite(
     quantize_file_path="quant_params.json", # 导出的json 文件名称
     graph_name="graph", # 图名称
     mtk=False, # 是否是mtk 平台
-    outspec=None, # 指定tracemodule的后端
+    outspec=None, # 指定模型的end points, 只转换end points依赖的部分
 ):
 ```
 
@@ -67,7 +67,7 @@ mge_to_onnx(
     output="out.onnx", # 输出文件名称
     graph_name="graph", # graph的名称
     opset=8, # opset 的版本
-    outspec=None # 指定转换后端
+    outspec=None # 指定模型的end points, 只转换end points依赖的部分
 )
 ```
 ### CAFFE:fire:
@@ -77,7 +77,7 @@ mge_to_caffe(
     mge_fpath, # mge 文件路径
     prototxt="out.prototxt", # 指定的输出文件
     caffemodel="out.caffemodel", # caffe的模型文件
-    outspec=None, # 指定终端
+    outspec=None, # 指定模型的end points, 只转换end points依赖的部分
     use_empty_blobs=False, # 是否使用空blob
     convert_backend: BackEnd = BackEnd.CAFFE, # 转换的后端
 )
@@ -91,7 +91,7 @@ mge_to_tflite(
     graph_name="graph", # 图的名称
     mtk=False, # 是否mtk 平台
     disable_nhwc=False, # 是否禁用nhwc
-    outspec=None, # 指定的输出
+    outspec=None, # 指定模型的end points, 只转换end points依赖的部分
 )                                                                                                                                                                                                                                                                                                     
 ```
 
