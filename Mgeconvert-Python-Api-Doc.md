@@ -95,4 +95,4 @@ mge_to_tflite(
 )                                                                                                                                                                                                                                                                                                     
 ```
 
-see [readme](https://github.com/CeryZhai/mgeconvert#readme) for details
+see [Readme](https://github.com/MegEngine/mgeconvert#readme) for details
