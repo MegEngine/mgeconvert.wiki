@@ -15,7 +15,7 @@ tracedmodule_to_onnx(
     input_scales: Union[float, List[float]] = None, # 输入的 scale
     input_zero_points: Union[int, List[int]] = None, # 输入的 zero_points
     require_quantize=False, # 是否需要量化
-    param_fake_quant=False, # 是否需要对weight等常量进行先量化，后保存参数
+    param_fake_quant=False, # 是否需要对weight等常量进行假量化并保存参数
     quantize_file_path="quant_params.json", # 量化文件输出位置
 )
 ```
@@ -33,7 +33,7 @@ tracedmodule_to_caffe(
     input_scales: Union[float, List[float]] = None, # 输入的scales
     input_zero_points: Union[int, List[int]] = None, # 输入的zero_points
     require_quantize=False, # 是否需要量化
-    param_fake_quant=False, # 是否需要对weight等常量进行先量化，后保存参数
+    param_fake_quant=False, # 是否需要对weight等常量进行假量化并保存参数
     split_conv_relu=False, # 是否需要分离 conv 和relu ，将relu去掉
     quantize_file_path="quant_params.json", # 输出的量化文件地址
     convert_backend: BackEnd = BackEnd.CAFFE, # 使用caffe 格式转换的后端  1 = caffe，2 = snpe，3 = trt
@@ -50,7 +50,7 @@ tracedmodule_to_tflite(
     input_scales: Union[float, List[float]] = None, # 输入的scale
     input_zero_points: Union[int, List[int]] = None, # 输入的 zero_points
     require_quantize=False, # 是否需要量化信息
-    param_fake_quant=False, # 是否对weight 等做预量化，后保存
+    param_fake_quant=False, # 是否需要对weight等常量进行假量化并保存参数
     quantize_file_path="quant_params.json", # 导出的json 文件名称
     graph_name="graph", # 图名称
     mtk=False, # 是否是mtk 平台
