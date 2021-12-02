@@ -28,7 +28,7 @@ tracedmodule_to_caffe(
     prototxt="out.prototxt", # 输出的caffe proto的文件名
     caffemodel="out.caffemodel", # 输出caffemodel 的文件名
     outspec=None, # 指定模型的end points, 只转换end points依赖的部分
-    use_empty_blobs=False, # 是否需要blob
+    use_empty_blobs=False, # 是否保存params
     input_data_type: str = None, # 输入的类型 
     input_scales: Union[float, List[float]] = None, # 输入的scales
     input_zero_points: Union[int, List[int]] = None, # 输入的zero_points
