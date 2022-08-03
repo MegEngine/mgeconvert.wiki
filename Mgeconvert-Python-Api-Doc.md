@@ -55,7 +55,7 @@ tracedmodule_to_tflite(
     graph_name="graph", # 图名称
     mtk=False, # 是否是mtk 平台
     outspec=None, # 指定模型的end points, 只转换end points依赖的部分
-):
+)
 ```
 
 ## Mge 系列(ONNX,CAFFE,TFLTIE)
